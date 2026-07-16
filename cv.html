@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV | 6810301011</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Poppins:wght@400;500;600&display=swap');
+
+:root{
+  --pink:#FF3E7F;
+  --tangerine:#FF9F1C;
+  --yellow:#FFD23F;
+  --sky:#3EC9F1;
+  --plum:#2B1B3D;
+  --white:#FFFFFF;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--plum);
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+h1,h2,h3{
+  font-family:'Baloo 2',sans-serif;
+}
+
+a{color:inherit;text-decoration:none;}
+
+/* Background candy blobs */
+.blob{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(2px);
+  opacity:0.35;
+  z-index:0;
+}
+.blob-1{width:260px;height:260px;background:var(--pink);top:-80px;left:-80px;}
+.blob-2{width:180px;height:180px;background:var(--sky);bottom:-60px;right:-40px;}
+.blob-3{width:140px;height:140px;background:var(--yellow);top:40%;right:10%;opacity:0.2;}
+
+/* Navbar */
+nav{
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:24px 6%;
+  flex-wrap:wrap;
+  gap:16px;
+}
+.logo{
+  font-family:'Baloo 2',sans-serif;
+  font-weight:800;
+  font-size:1.4rem;
+  color:var(--yellow);
+}
+.logo span{color:var(--pink);}
+.nav-links{
+  display:flex;
+  gap:10px;
+}
+.nav-links a{
+  padding:8px 20px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:0.95rem;
+  border:2px solid transparent;
+  transition:all 0.2s ease;
+}
+.nav-links a:hover, .nav-links a.active{
+  border-color:var(--yellow);
+  background:rgba(255,210,63,0.12);
+  color:var(--yellow);
+}
+
+main{
+  position:relative;
+  z-index:1;
+  padding:40px 6% 100px;
+  max-width:1100px;
+  margin:0 auto;
+}
+
+footer{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:24px;
+  color:rgba(255,255,255,0.5);
+  font-size:0.85rem;
+}
+
+.btn{
+  display:inline-block;
+  padding:12px 28px;
+  border-radius:999px;
+  font-weight:600;
+  background:var(--yellow);
+  color:var(--plum);
+  transition:transform 0.15s ease;
+}
+.btn:hover{transform:translateY(-2px) scale(1.03);}
+.btn-outline{
+  display:inline-block;
+  background:transparent;
+  border:2px solid var(--sky);
+  color:var(--sky);
+  padding:12px 28px;
+  border-radius:999px;
+  font-weight:600;
+  transition:transform 0.15s ease, background 0.15s ease;
+}
+.btn-outline:hover{
+  transform:translateY(-2px) scale(1.03);
+  background:rgba(62,201,241,0.12);
+}
+
+/* ===== CV page ===== */
+.cv-container{padding-top:20px;}
+
+.cv-small-title{
+  display:inline-block;
+  background:var(--pink);
+  color:var(--white);
+  padding:6px 16px;
+  border-radius:999px;
+  font-size:0.8rem;
+  font-weight:600;
+  letter-spacing:0.05em;
+  margin-bottom:16px;
+}
+
+.cv-container h1{
+  font-size:2.2rem;
+  margin-bottom:12px;
+}
+
+.cv-info{
+  opacity:0.75;
+  font-size:0.95rem;
+  margin-bottom:50px;
+}
+
+.cv-section{
+  margin-top:56px;
+  background:rgba(255,255,255,0.05);
+  border:2px solid rgba(255,255,255,0.08);
+  border-radius:24px;
+  padding:36px 34px;
+}
+
+.cv-section h2{
+  font-size:1.5rem;
+  margin-bottom:28px;
+  color:var(--yellow);
+  position:relative;
+  display:inline-block;
+}
+.cv-section h2::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:44px;
+  height:4px;
+  border-radius:999px;
+  background:var(--tangerine);
+}
+
+/* Education timeline */
+.cv-item{
+  display:flex;
+  gap:28px;
+  flex-wrap:wrap;
+  padding:18px 0;
+}
+.cv-year{
+  flex:0 0 140px;
+  font-weight:700;
+  font-family:'Baloo 2',sans-serif;
+  color:var(--sky);
+  font-size:0.95rem;
+}
+.cv-detail{flex:1 1 300px;}
+.cv-detail h3{
+  font-size:1.1rem;
+  margin-bottom:6px;
+}
+.cv-detail p{
+  opacity:0.8;
+  font-size:0.95rem;
+  line-height:1.6;
+}
+
+.cv-section hr{
+  border:none;
+  border-top:1px dashed rgba(255,255,255,0.15);
+  margin:4px 0;
+}
+
+/* Skills */
+.skill-category{margin-bottom:26px;}
+.skill-category:last-child{margin-bottom:0;}
+.skill-category h3{
+  font-size:1rem;
+  margin-bottom:14px;
+  opacity:0.9;
+}
+.skill-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.skill-list span{
+  padding:8px 18px;
+  border-radius:999px;
+  font-size:0.85rem;
+  font-weight:500;
+  color:var(--plum);
+}
+.skill-list span:nth-child(6n+1){background:var(--pink);color:var(--white);}
+.skill-list span:nth-child(6n+2){background:var(--tangerine);}
+.skill-list span:nth-child(6n+3){background:var(--yellow);}
+.skill-list span:nth-child(6n+4){background:var(--sky);}
+.skill-list span:nth-child(6n+5){background:var(--pink);color:var(--white);}
+.skill-list span:nth-child(6n+6){background:var(--tangerine);}
+
+/* Contact section reuse */
+.cv-section p{
+  opacity:0.85;
+  font-size:0.98rem;
+  line-height:1.9;
+}
+
+@media (max-width:640px){
+  .cv-section{padding:26px 22px;}
+  .cv-year{flex:0 0 100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<nav>
+  <div class="logo">6810301011<span>.dev</span></div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="cv.html" class="active">CV</a>
+    <a href="projects.html">Portfolio</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<main class="cv-container">
+
+    <p class="cv-small-title">CV / RESUME</p>
+
+    <h1>นางสาวศุภนาถ ปิ๋วสวัสดิ์</h1>
+
+    <p class="cv-info">
+        Student ID : 6810301011 |
+        Email : 6810301011@cdti.ac.th
+    </p>
+
+    <section class="cv-section">
+
+        <h2>การศึกษา</h2>
+
+        <div class="cv-item">
+
+            <div class="cv-year">
+                2024 - ปัจจุบัน
+            </div>
+
+            <div class="cv-detail">
+
+                <h3>ปริญญาตรี สถาบันเทคโนโลยีจิตรลดา</h3>
+
+                <p>
+                     คณะเทคโนโลยีดิจิทัล สาขาวิศวกรรมคอมพิวเตอร์ ชั้นปีที่ 2
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="cv-item">
+
+            <div class="cv-year">
+                2021 - 2024
+            </div>
+
+            <div class="cv-detail">
+
+                <h3>ประกาศนียบัตรวิชาชีพ(ปวช.)</h3>
+
+                <p>
+                    โรงเรียนจิตรลดาวิชาชีพ สาขาเทคโนโลยีระบบสมองกลฝังตัว
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cv-section">
+
+        <h2>Skills</h2>
+
+    <div class="skill-category">
+
+        <h3>Engineering & Maker Skills</h3>
+
+        <div class="skill-list">
+            <span>Technical Fabrication (Cutting, Welding & Drilling)</span>
+            <span>3D Printing & Design</span>
+            <span>Electronic Circuit & Hardware Basics</span>
+        </div>
+
+    </div>
+
+    <div class="skill-category">
+
+        <h3>Programming Languages</h3>
+
+        <div class="skill-list">
+            <span>C</span>
+            <span>C++</span>
+            <span>Python</span>
+            <span>Assembly Language</span>
+        </div>
+
+    </div>
+
+    <div class="skill-category">
+
+        <h3>Web & Software Development</h3>
+
+        <div class="skill-list">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+            <span>Software Process</span>
+        </div>
+
+    </div>
+
+    <div class="skill-category">
+
+        <h3>Tools & Ecosystems</h3>
+
+        <div class="skill-list">
+            <span>Visual Studio Code</span>
+            <span>Visual Studio</span>
+            <span>Arduino IDE</span>
+            <span>Microcontroller Programming</span>
+            <span>Ubuntu / Linux</span>
+            <span>Internet Information Services (IIS)</span>
+        </div>
+
+    </div>
+
+
+    </section>
+
+    <section class="cv-section">
+
+        <h2>ช่องทางติดต่อ</h2>
+
+        <p>Email : 6810301011@cdti.ac.th</p>
+
+        <p>GitHub : github.com/SuppanartP</p>
+
+
+    </section>
+
+</main>
+
+<footer>© 2026 ศุภนาถ ปิ๋วสวัสดิ์</footer>
+
+</body>
+</html>
